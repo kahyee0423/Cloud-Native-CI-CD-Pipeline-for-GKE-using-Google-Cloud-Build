@@ -83,19 +83,6 @@ Each build:
 
 ---
 
-## 📂 Repository Structure
-
-sample-app/
-├── cloudbuild.yaml
-├── cloudbuild-dev.yaml
-├── main.go
-├── dev/
-│ └── deployment.yaml
-└── prod/
-└── deployment.yaml
-
----
-
 ## 🏁 Outcome
 
 A fully automated and version-controlled CI/CD pipeline that builds, tests and deploys a Go application to GKE clusters with environment-specific automation using Cloud Build triggers.  
