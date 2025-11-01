@@ -1,6 +1,6 @@
-# 🚀 Continuous Delivery Pipeline for Kubernetes Engine using Cloud Build
+# Continuous Delivery Pipeline for Kubernetes Engine using Cloud Build
 
-## 🧩 Overview
+## Overview
 
 This project implements a **Continuous Integration and Continuous Delivery (CI/CD)** pipeline on **Google Cloud Platform (GCP)** using **Cloud Build**, **Artifact Registry**, **GitHub**, and **Google Kubernetes Engine (GKE)**.
 
@@ -9,7 +9,7 @@ All infrastructure and processes are built entirely with Google Cloud native ser
 
 ---
 
-### 🏗️ Infrastructure Setup
+### Infrastructure Setup
 - Enabled required Google Cloud APIs:
   - `container.googleapis.com`
   - `cloudbuild.googleapis.com`
@@ -26,7 +26,7 @@ All infrastructure and processes are built entirely with Google Cloud native ser
 
 ---
 
-### 🧱 Application & Repository
+### Application & Repository
 - Built a simple **Go web application** serving different colored squares for testing UI updates:
   - `/blue` → v1.0  
   - `/red` → v2.0
@@ -36,7 +36,7 @@ All infrastructure and processes are built entirely with Google Cloud native ser
 
 ---
 
-### ⚙️ CI/CD Pipeline Configuration
+### CI/CD Pipeline Configuration
 Configured **Cloud Build** to automate the full workflow:
 
 | Trigger                  | Git Branch  | Build Config          | Deployment Target |
@@ -51,7 +51,7 @@ Each build:
 
 ---
 
-### 🚀 Deployment Process
+### Deployment Process
 - **Version 1.0:** Deployed and exposed the app using a LoadBalancer service.  
   Verified access via:
   - `http://<dev-ip>:8080/blue`
@@ -63,7 +63,7 @@ Each build:
     
 ---
 
-## 🧠 Key Learnings
+## Key Learnings
 - Designed a **multi-environment CI/CD pipeline** using **Cloud Build**  
 - Automated Docker image builds and deployments to **GKE**  
 - Implemented **Git-based branching for environment separation**  
@@ -71,7 +71,7 @@ Each build:
 
 ---
 
-## ⚙️ Tech Stack
+## Tech Stack
 
 | Tool / Service                     | Purpose                                |
 |------------------------------------|----------------------------------------|
