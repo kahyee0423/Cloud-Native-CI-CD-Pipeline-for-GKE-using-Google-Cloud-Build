@@ -20,6 +20,7 @@ All infrastructure and processes are built entirely with Google Cloud native ser
 - Provisioned a **GKE Standard Cluster** (`hello-cluster`) with:
   - 2 nodes (autoscaling enabled)
   - Regular release channel
+  ![GKE Standard Cluster ](6.png)
 - Created two Kubernetes namespaces:
   - `dev` for development deployments  
   - `prod` for production deployments
@@ -39,6 +40,10 @@ All infrastructure and processes are built entirely with Google Cloud native ser
 ### CI/CD Pipeline Configuration
 Configured **Cloud Build** to automate the full workflow:
 
+![Config](1.png)
+
+Two triggers were created to deploy to different environments based on the Git branch:
+
 | Trigger                  | Git Branch  | Build Config          | Deployment Target |
 |--------------------------|-------------|-----------------------|-------------------|
 | `sample-app-dev-deploy`  | `dev`       | `cloudbuild-dev.yaml` | `dev` namespace   |
@@ -47,7 +52,24 @@ Configured **Cloud Build** to automate the full workflow:
 Each build:
 1. Builds a Docker image from the Go source code  
 2. Pushes the image to **Artifact Registry**  
-3. Deploys the new image to the corresponding **GKE namespace** using Kubernetes manifests  
+3. Deploys the new image to the corresponding **GKE namespace** using Kubernetes manifests
+   
+The Cloud Build dashboard shows the history of successful, automated builds for both triggers.
+![alt text](2.png)
+
+---
+
+### Dev Trigger Build Details
+Below are the details of a successful build and deployment to the dev environment, triggered by a push to the dev branch.
+![Detail](3.png)
+
+The execution details confirm the trigger source and provide timing for each step.
+![Detail](4.png)
+
+### Prod Trigger Build Details
+
+Similarly, here are the details of a successful build and deployment to the prod environment, triggered by a push to the master branch.
+![Detail](5.png)
 
 ---
 
